@@ -80,7 +80,7 @@ h3{font:500 clamp(1.700rem,1.300rem + 1.600vw,2.700rem)/1.050 var(--titulo)}
 .corazon{width:min(92vw,86vh,820px);aspect-ratio:8/7.200;margin:0 auto 14vh}
 .corazon button{position:absolute;padding:0;border:0;background:none;translate:-50% -50%;transform:translate(var(--x),var(--y)) rotate(40deg) scale(.6);opacity:0;transition:transform 1.900s var(--salida) var(--t),opacity 1.100s var(--salida) var(--t)}
 .corazon.in button{transform:rotate(var(--g));opacity:1}
-.corazon img{width:100%;height:100%;border:2px solid #fbf4e6;box-shadow:0 6px 14px rgba(0,10,6,.5)}
+.corazon :is(img,video){display:block;object-fit:cover;width:100%;height:100%;border:2px solid #fbf4e6;box-shadow:0 6px 14px rgba(0,10,6,.5)}
 .cabeza{padding:0 var(--margen);margin-bottom:2rem}.cabeza .habla{margin-top:.8em}
 .cuales{display:flex;gap:1.800rem;margin-top:1.200rem}.cuales .enlace{background-size:0 2px}.cuales [aria-pressed=true]{background-size:100% 2px}
 .muro{margin:0 clamp(10px,3vw,3.500rem);transition:opacity .38s}
@@ -130,7 +130,7 @@ h3{font:500 clamp(1.700rem,1.300rem + 1.600vw,2.700rem)/1.050 var(--titulo)}
 .cancion svg{width:42px;height:42px;fill:none;stroke:var(--wood);stroke-width:1.700;transition:stroke .8s}
 .cancion[aria-pressed=true] svg{stroke:var(--leaf);animation:gira 9s linear infinite}
 @keyframes gira{to{transform:rotate(1turn)}}
-.cancion span{transition:opacity .6s}.corre .cancion span{opacity:0}.corre .cancion svg{fill:rgba(3,26,14,.35)}
+.inicio .cancion{opacity:0;visibility:hidden}.aviso{display:flex;align-items:center;justify-content:center;gap:.6rem}.aviso svg{flex:none;width:1.700rem;height:1.700rem;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.cancion span{transition:opacity .6s}.corre .cancion span{opacity:0}.corre .cancion svg{fill:rgba(3,26,14,.35)}
 .muestra{position:fixed;z-index:6;right:0;top:50%;width:48px;height:min(46vh,420px);translate:0 -50%;border:0;padding:0;background:url(../assets/img/muestra.webp) calc(100% - 14px) 0/13px 100% no-repeat;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));transition:background-size .7s var(--salida),opacity 1s}
 .muestra:hover{background-size:18px 100%}
 .muestra i{position:absolute;right:6px;top:0;width:29px;height:9px;margin-top:-4px;background:var(--leaf);clip-path:polygon(0 50%,38% 0,100% 28%,100% 72%,38% 100%);will-change:transform}

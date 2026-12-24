@@ -74,18 +74,21 @@ function pintaMundos() {
 /* ---------- textos ---------- */
 const tiempos = $$('[data-de]').map(e => ({ e, s: e.closest('.altura').id, de: +e.dataset.de, a: e.dataset.a ? +e.dataset.a : 9, v: null }));
 function textos() {
-  for (const t of tiempos) { let v = sec(t.s) >= t.de && sec(t.s) <= t.a; if (v !== t.v) { t.v = v; t.e.classList.toggle('ve', v); const c = t.e.matches('.foto') && $('video', t.e); if (c) v && !quieto.matches ? c.play().catch(() => {}) : c.pause(); } }
+  for (const t of tiempos) { let v = sec(t.s) >= t.de && sec(t.s) <= t.a; if (v !== t.v) { t.v = v; t.e.classList.toggle('ve', v); const c = t.e.matches('.foto') && $('video', t.e); if (c) { c._ve = v; v && !quieto.matches && !visor.open ? c.play().catch(() => {}) : c.pause(); } } }
   const f = sec('end') > .8; if (f !== S.end._f) { S.end._f = f; S.end.e.classList.toggle('fin', f); }
   $('.muestra i').style.transform = `translateY(${(1 - cl(ys / (S.archive.t + S.archive.h - vh))) * $('.muestra').clientHeight}px)`;
 }
 
 /* ---------- recuerdos colgados entre los dos arboles ---------- */
 const dato = id => { const v = typeof id === 'string', n = v ? +id.slice(1) : id, [w, h] = v ? VDIM[n] : DIM[n], b = v ? `assets/videos/v${n}` : `assets/fotos/f${n}`; return { id, v, n, w, h, r: w / h, alt: v ? VALT[n] + ', video' : ALT[n], s: b + '-s.webp', m: v ? b + '.webp' : b + '-m.webp', g: v ? b + '.mp4' : b + '.webp' }; };
-const cine = new IntersectionObserver(L => L.forEach(({ target: v, isIntersecting: i }) => { if (i && !quieto.matches && !visor.open) v.play().catch(() => {}); else v.pause(); v._ve = i; }), { threshold: .35 });
+const cine = new IntersectionObserver(L => L.forEach(({ target: v, isIntersecting: i }) => { if (i && !quieto.matches && !visor.open) v.play().catch(() => {}); else v.pause(); v._ve = i; }), { threshold: .15 });
+/* todo video a la vista sigue desde donde iba: al cerrar el visor, al volver a la pestana o con el primer toque si el celular lo freno */
+const revive = () => { if (!quieto.matches && !visor.open && !document.hidden) $$('main video').forEach(v => v._ve && v.paused && v.play().catch(() => {})); };
+const mudo = (o, src) => { const v = document.createElement('video'); v.defaultMuted = true; Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none', poster: src ? o.s : o.m, src: src || o.g, width: o.w, height: o.h }); v.tabIndex = -1; return v; };
 const llega = new IntersectionObserver(L => L.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); llega.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
 function pieza(o, ancho) {
   const b = document.createElement('button'); b.dataset.ver = o.id; b.setAttribute('aria-label', 'Open: ' + o.alt);
-  if (o.v) { const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none', poster: o.m, src: o.g, width: o.w, height: o.h }); v.tabIndex = -1; b.append(v); b.classList.add('es-video'); cine.observe(v); }
+  if (o.v) { const v = mudo(o); b.append(v); b.classList.add('es-video'); cine.observe(v); }
   else { const i = new Image(o.w, o.h); i.loading = 'lazy'; i.decoding = 'async'; i.alt = o.alt; i.sizes = Math.round(ancho) + 'px'; i.srcset = `${o.m} ${Math.round(o.w * Math.min(1, 820 / Math.max(o.w, o.h)))}w,${o.g} ${o.w}w`; i.src = o.m; b.append(i); }
   return b;
 }
@@ -119,25 +122,26 @@ const cora = $('#corazon');
   const orden = TODO.map((id, i) => [id, (i * 17) % 42]).sort((a, b) => a[1] - b[1]).map(a => a[0]); const k7 = orden.indexOf(7), med = C.findIndex(c => c[0] === 3 && c[1] === 3); [orden[k7], orden[med]] = [orden[med], orden[k7]];
   cora.innerHTML = C.map(([x, y], i) => { const o = dato(orden[i]), dy = [.42, .06, .12, .3, .3, .12, .06, .42][x] * (y < 2 ? 1 - y * .5 : 0), e = [Math.sqrt(1.18 * o.r)], a = (i * 137) % 360 * Math.PI / 180;
     return `<button data-ver="${o.id}" aria-label="Open: ${o.alt}" style="left:${(x + .5) / 8 * 100}%;top:${(y + .5 + dy) / 7.200 * 100}%;width:${e[0] / 8 * 100}%;aspect-ratio:${o.w}/${o.h};--x:${(Math.cos(a) * 60).toFixed(0)}vw;--y:${(Math.sin(a) * 50).toFixed(0)}vh;--g:${(i * 5) % 9 - 4}deg;--t:${(i * 11 % 42) * 28}ms"><img src="${o.s}" width="${o.w}" height="${o.h}" alt="" loading="lazy"></button>`; }).join('');
+  $$('button', cora).forEach(b => { const o = dato(TODO.find(x => String(x) === b.dataset.ver)); if (o.v) b.replaceChildren(mudo(o, o.g.replace('.mp4', '-s.mp4'))); });
   new IntersectionObserver(L => L.forEach(e => cora.classList.toggle('in', e.isIntersecting || e.boundingClientRect.top < 0)), { threshold: .3 }).observe(cora); }
 
 /* ---------- ver en grande ---------- */
 const visor = $('#visor'), carril = $('.carril', visor); let cualV = -1;
 carril.innerHTML = TODO.map(dato).map(o => `<figure>${o.v ? `<video data-src="${o.g}" poster="${o.m}" width="${o.w}" height="${o.h}" controls loop playsinline preload="none" aria-label="${o.alt}"></video>` : `<img data-src="${o.g}" width="${o.w}" height="${o.h}" alt="${o.alt}">`}</figure>`).join('');
-const hojas = [...carril.children]; hojas.forEach(h => { const v = $('video', h); if (v) { v.onplay = () => baja(true); v.onpause = () => baja(false); } });
+const hojas = [...carril.children]; hojas.forEach(h => { const v = $('video', h); if (v) v.onplay = v.onpause = v.onvolumechange = turno; });
 const trae1 = i => { const e = hojas[i] && hojas[i].firstChild; if (e && !e.src) e.src = e.dataset.src; };
-function enVisor(i) {
+function enVisor(i, desde) {
   if (i === cualV) return; const a = hojas[cualV] && $('video', hojas[cualV]); a && a.pause(); cualV = i; [i, i + 1, i - 1].forEach(trae1);
-  const o = dato(TODO[i]), v = $('video', hojas[i]); if (v) v.play().catch(() => {}); $('.cuenta', visor).textContent = `${i + 1} of ${TODO.length}`;
+  const o = dato(TODO[i]), v = $('video', hojas[i]); if (v) { if (desde) { const t = desde; v.readyState ? v.currentTime = t : v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, { once: true }); } v.play().catch(() => { if (visor.open && cualV === i) { v.muted = true; v.play().catch(() => {}); } }); } $('.cuenta', visor).textContent = `${i + 1} of ${TODO.length}`;
   const g = $('.guarda', visor); g.href = o.g; g.download = `us-${String(i + 1).padStart(2, '0')}.${o.v ? 'mp4' : 'webp'}`; $('[data-paso="-1"]', visor).disabled = !i; $('[data-paso="1"]', visor).disabled = i === TODO.length - 1;
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-ver]'); if (!b) return; const k = b.dataset.ver, i = TODO.findIndex(x => String(x) === k); $$('main video').forEach(v => v.pause()); cualV = -1; visor.showModal(); carril.scrollTo({ left: i * carril.clientWidth, behavior: 'instant' }); enVisor(i); carril.focus({ preventScroll: true }); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-ver]'); if (!b) return; const k = b.dataset.ver, i = TODO.findIndex(x => String(x) === k); const suyo = b.matches('video') ? b : $('video', b); $$('main video').forEach(v => v.pause()); cualV = -1; visor.showModal(); carril.scrollTo({ left: i * carril.clientWidth, behavior: 'instant' }); enVisor(i, suyo && suyo.currentTime); carril.focus({ preventScroll: true }); });
 let tv = 0; carril.addEventListener('scroll', () => { clearTimeout(tv); tv = setTimeout(() => visor.open && enVisor(Math.round(carril.scrollLeft / carril.clientWidth)), 90); }, { passive: true });
 const paso = d => carril.scrollTo({ left: cl(cualV + d, 0, TODO.length - 1) * carril.clientWidth, behavior: quieto.matches ? 'instant' : 'smooth' });
 $$('[data-paso]', visor).forEach(b => b.onclick = () => paso(+b.dataset.paso));
 visor.addEventListener('keydown', e => { if (e.target.matches('video')) return; if (e.key === 'ArrowRight') { e.preventDefault(); paso(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); paso(-1); } });
 $('.cierra', visor).onclick = () => visor.close();
-visor.addEventListener('close', () => { hojas.forEach(h => { const v = $('video', h); v && v.pause(); }); if (!quieto.matches) $$('#rings video,#muro video').forEach(v => v._ve && v.play().catch(() => {})); });
+visor.addEventListener('close', () => { hojas.forEach(h => { const v = $('video', h); v && v.pause(); }); revive(); turno(); });
 
 /* ---------- deseos: se encienden al bajar ---------- */
 const con = $('#constela'), PT = [[27, 14], [8, 52], [50, 52], [73, 8], [92, 52], [50, 88]], LN = [[0, 1], [0, 2], [1, 2], [2, 3], [3, 4], [2, 4]];
@@ -161,24 +165,34 @@ function salta(k) { const s = S[k]; scrollTo(0, s.t + (s.e.matches('.corrido') ?
 $('#irArchivo').onclick = () => salta('archive');
 
 /* ---------- cancion ---------- */
-let ac, fil, vol, hundido = false, duerme = false; const au = $('#home'), bt = $('.cancion'), pl = window.PULSO || '';
-const nivelV = () => duerme ? .12 : .85;
+/* 'quiere' es lo que ella pidio; mientras suena un video la cancion espera en pausa y luego sigue desde donde iba */
+let ac, fil, vol, hundido = false, quiere = false, reloj = 0; const au = $('#home'), bt = $('.cancion'), pl = window.PULSO || '', MUDOS = ['v1'];
 function sumerge(si) { if (si === hundido) return; hundido = si; if (fil) fil.frequency.setTargetAtTime(si ? 560 : 19000, ac.currentTime, si ? .5 : .18); }
-function baja(si) { duerme = si; if (vol && !au.paused) vol.gain.setTargetAtTime(nivelV(), ac.currentTime, .3); }
-const rotulo = on => { bt.setAttribute('aria-pressed', on); $('span', bt).textContent = on ? 'Pause' : 'Play our song'; };
-async function suena(on) {
-  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); fil = ac.createBiquadFilter(); vol = ac.createGain(); fil.type = 'lowpass'; fil.frequency.value = hundido ? 560 : 19000; vol.gain.value = 0; ac.createMediaElementSource(au).connect(fil).connect(vol).connect(ac.destination); }
-  rotulo(on); if (on) { ac.resume(); try { await au.play(); vol.gain.setTargetAtTime(nivelV(), ac.currentTime, .9); } catch { rotulo(false); } }
-  else { vol.gain.setTargetAtTime(0, ac.currentTime, .25); setTimeout(() => bt.getAttribute('aria-pressed') === 'false' && au.pause(), 900); }
+const conVoz = () => visor.open && hojas.some((h, i) => { const v = $('video', h); return v && !v.paused && !v.muted && v.volume > 0 && !MUDOS.includes(TODO[i]); });
+function turno() { clearTimeout(reloj); if (ac) reloj = setTimeout(ajusta, conVoz() ? 0 : 220); }
+function ajusta() {
+  clearTimeout(reloj); if (!ac) return;
+  if (quiere && !conVoz()) {
+    if (ac.state !== 'running') ac.resume();
+    const sube = () => vol.gain.setTargetAtTime(.85, ac.currentTime, .5);
+    if (au.paused) au.play().then(() => quiere && !conVoz() ? sube() : ajusta()).catch(() => {}); else sube();
+  } else if (!au.paused) { vol.gain.setTargetAtTime(0, ac.currentTime, .12); reloj = setTimeout(() => (!quiere || conVoz()) ? au.pause() : ajusta(), 500); }
 }
-bt.onclick = () => suena(bt.getAttribute('aria-pressed') !== 'true');
+function suena(on) {
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); fil = ac.createBiquadFilter(); vol = ac.createGain(); fil.type = 'lowpass'; fil.frequency.value = hundido ? 560 : 19000; vol.gain.value = 0; ac.createMediaElementSource(au).connect(fil).connect(vol).connect(ac.destination); }
+  quiere = on; bt.setAttribute('aria-pressed', on); $('span', bt).textContent = on ? 'Pause' : 'Play our song'; ajusta();
+}
+bt.onclick = () => suena(!quiere);
+/* si el celular freno un video o la cancion, el siguiente toque o volver a la pestana los retoma */
+addEventListener('click', () => { revive(); if (quiere && au.paused) turno(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { revive(); turno(); } });
 
 /* ---------- entrada, respuesta ---------- */
 let viaje = 0;
 function viaja(a, s) { cancelAnimationFrame(viaje); if (quieto.matches) return scrollTo(0, a); const b = scrollY, t0 = performance.now(); const f = t => { const k = cl((t - t0) / (s * 1000)); scrollTo(0, mz(b, a, k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k))); if (k < 1) viaje = requestAnimationFrame(f); }; viaje = requestAnimationFrame(f); }
 for (const n of ['wheel', 'touchstart', 'keydown']) addEventListener(n, () => cancelAnimationFrame(viaje), { passive: true });
 const empieza = () => viaja(S.roots.t + (S.roots.h - vh) * .06, 5.5);
-$('#con').onclick = () => { suena(true); empieza(); }; $('#sin').onclick = empieza;
+$('#con').onclick = () => { suena(true); empieza(); };
 $('#otra').onclick = () => { scrollTo(0, 0); ys = Math.min(ys, vh * 2); };
 
 /* ---------- motor ---------- */
@@ -192,7 +206,7 @@ function cuadro(t) {
   st.vm += (cl((o - ys) / vh, -1, 1) * 16 - st.mece * 26 - st.vm * 3.2) * dt; st.mece += st.vm * dt;
   if (!q && sec('rings') > 0 && sec('rings') < 1) { for (const c of colgados) if (c.d._ve) c.b.style.transform = `rotate(${(c.g + (st.mece * 5 + Math.sin(T * .9 + c.k * 9) * .5) * c.k).toFixed(3)}deg)`; $('.rueda').style.transform = `rotate(${(ys - S.rings.t) * .05}deg)`; }
   const b = au.paused ? 0 : (pl.charCodeAt(Math.floor(au.currentTime * 10)) - 48) / 40 || 0; st.B += (b - st.B) * (1 - Math.exp(-dt * 6));
-  if (hay) pintaMundos(); textos(); deseos(); verPegas(); const en = scrollY > S.archive.t + vh * .5 ? 'en-archivo corre' : scrollY > S.rings.t + vh * .5 && scrollY < S.rain.t - vh * .5 ? 'corre' : ''; if (en !== donde) { donde = en; document.body.className = en; } trae();
+  if (hay) pintaMundos(); textos(); deseos(); verPegas(); const en = scrollY < vh * .5 ? 'inicio' : scrollY > S.archive.t + vh * .5 ? 'en-archivo corre' : scrollY > S.rings.t + vh * .5 && scrollY < S.rain.t - vh * .5 ? 'corre' : ''; if (en !== donde) { donde = en; document.body.className = en; } trae();
   lento = lento * .95 + (real < 200 ? real : 16) * .05; if (hay && lento > 24 && esc > .5 && T > 3) { esc *= .82; lento = 14; mideTodo(); }
   if (!q || ys !== o) sigue();
 }
@@ -201,7 +215,7 @@ addEventListener('pointermove', e => { m.tx = e.clientX / vw; m.ty = e.clientY /
 addEventListener('touchmove', e => { const t = e.touches[0]; m.tx = t.clientX / vw; m.ty = t.clientY / vh; }, { passive: true });
 addEventListener('scroll', sigue, { passive: true }); addEventListener('click', sigue); quieto.addEventListener('change', sigue);
 document.addEventListener('visibilitychange', () => { ant = performance.now(); sigue(); });
-let an = vw; addEventListener('resize', () => { if (innerWidth === an && Math.abs(innerHeight - vh) < 130 && 'ontouchstart' in window) return; an = innerWidth; vh = innerHeight; if (document.documentElement.clientWidth !== anchoHecho) { cine.disconnect(); cuelga(); } mideTodo(); if (visor.open) carril.scrollTo({ left: cualV * carril.clientWidth, behavior: 'instant' }); sigue(); });
+let an = vw; addEventListener('resize', () => { if (innerWidth === an && Math.abs(innerHeight - vh) < 130 && 'ontouchstart' in window) return; an = innerWidth; vh = innerHeight; if (document.documentElement.clientWidth !== anchoHecho) { cine.disconnect(); cuelga(); $$('video', cora).forEach(v => cine.observe(v)); } mideTodo(); if (visor.open) carril.scrollTo({ left: cualV * carril.clientWidth, behavior: 'instant' }); sigue(); });
 
 /* ---------- arranque: la semilla ---------- */
 const forma = t => 1 + .035 * Math.sin(2 * t + .6) + .022 * Math.sin(3 * t + 2.1) + .012 * Math.sin(5 * t + .9) + .006 * Math.sin(9 * t + 4);
@@ -209,7 +223,7 @@ const anillo = (q, R) => { let d = ''; for (let i = 0; i <= 90; i++) { const t =
 
 const sem = $('#semilla'); $('svg', sem).innerHTML = [6, 17, 29, 42, 56, 71, 86].map((r, i) => `<path pathLength="1" style="--i:${i}" d="${anillo(1, r)}"/>`).join('');
 hay = !!window.Mundos && Mundos.abre($('#bosque')); if (!hay) document.documentElement.classList.add('sin-gl');
-cuelga(); mideTodo(); new ResizeObserver(() => { mideTodo(); sigue(); }).observe($('main')); ys = scrollY; ant = performance.now(); sigue();
+cuelga(); $$('video', cora).forEach(v => cine.observe(v)); mideTodo(); new ResizeObserver(() => { mideTodo(); sigue(); }).observe($('main')); ys = scrollY; ant = performance.now(); sigue();
 const minimo = new Promise(r => setTimeout(r, 1450)), tope = new Promise(r => setTimeout(r, 5000));
 Promise.all([minimo, Promise.race([tope, hay ? Mundos.carga('copas').catch(() => { document.documentElement.classList.add('sin-gl'); }) : 0])]).then(() => sem.classList.add('abre'));
 if (location.search.includes('dev')) window.__s = { st, S, sec, va: (n, p) => { scrollTo(0, S[n].t + (S[n].h - vh) * p); ys = scrollY; sigue(); } };
