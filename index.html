@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#05270B">
+<title>Look up.</title>
+<link rel="icon" href="assets/stickers/brote.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Texturina:opsz,wght@12..72,300..600&family=Alegreya+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<noscript><style>.frase,.frase h2,.foto{opacity:1!important;transform:none!important;position:static!important}.altura{height:auto!important}.escena{position:static!important;height:auto!important;padding:4rem 1.5rem}#semilla{display:none}</style></noscript>
+</head>
+<body>
+<canvas id="bosque" aria-hidden="true"></canvas>
+<div class="velo" aria-hidden="true"></div>
+<div id="semilla" aria-hidden="true"><svg viewBox="-100 -100 200 200"></svg></div>
+
+<main>
+<section class="altura" id="seed" style="--h:260" aria-label="Look up">
+  <div class="escena">
+    <div class="frase f-portada" data-de="-1" data-a=".22">
+      <h1>Look up, <span>Britney.</span></h1>
+      <p>Veva left something for you up there.</p>
+      <div class="botones"><button class="madera" id="con">Start with our song</button><button class="madera" id="sin">Start in silence</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="altura" id="roots" style="--h:680" data-nombre="Roots" aria-label="Roots">
+  <div class="escena">
+    <div class="frase" data-de=".04" data-a=".24"><h2>Before we were <span>this tall.</span></h2></div>
+    <figure class="foto grande izq" data-de="0.32" data-a="0.6"><img data-ver="7" src="assets/fotos/f7-m.webp" srcset="assets/fotos/f7-m.webp 625w,assets/fotos/f7.webp 1144w" sizes="(min-width:900px) 42vw,76vw" width="1144" height="1500" alt="Britney and Veva as little girls, hugging in their costumes at school" loading="lazy"></figure>
+    <div class="frase lado der" data-de=".35" data-a=".6"><p class="habla">A long time ago, two roots found each other.</p><h2 data-de=".42"><span>They never</span> <span>let go.</span></h2></div>
+    <figure class="foto grande" data-de="0.65" data-a="0.86"><video data-ver="v9" src="assets/videos/v9.mp4" poster="assets/videos/v9.webp" width="480" height="848" muted loop playsinline preload="none" aria-label="A video from class, one hand up in the air"></video></figure>
+    <div class="frase lado" data-de=".67" data-a=".86"><p class="habla">Side by side, from the very beginning.</p><h2 data-de=".71"><span>Same you,</span> <span>next to me.</span></h2></div>
+  </div>
+</section>
+
+<section class="altura corrido" id="rings" data-nombre="Us" aria-label="Our memories">
+  <header class="apertura"><img class="rueda" src="assets/img/tronco.webp" width="1200" height="1200" alt="" loading="lazy"><div class="sube"><h2>Every season <span>left a ring.</span></h2><p class="habla">These are ours, Britney.</p></div></header>
+  <div id="capitulos"></div>
+</section>
+
+<section class="altura" id="rain" style="--h:1150" data-nombre="Rain" aria-label="Rain">
+  <div class="escena">
+    <div class="frase" data-de=".03" data-a=".115"><h2>Some years, <span>it rained.</span></h2></div>
+    <div class="frase" data-de=".145" data-a=".375"><p class="habla">You stood beside me through my hardest days.</p><p class="habla dos" data-de=".22">I’m so glad I got to stand beside you through yours.</p></div>
+    <div class="frase f-agua" data-de=".57" data-a=".84"><p class="antes">And when the water rose,</p><h2 data-de=".63"><span>you learned</span> <span>to swim.</span></h2></div>
+    <div class="frase" data-de=".955" data-a=".998"><h2>Look at <span>you now.</span></h2></div>
+  </div>
+</section>
+
+<section class="altura" id="light" style="--h:1150" data-nombre="You" aria-label="You, Britney">
+  <div class="escena">
+    <figure class="foto grande" data-de="0.03" data-a="0.2"><img data-ver="13" src="assets/fotos/f13-m.webp" srcset="assets/fotos/f13-m.webp 651w,assets/fotos/f13.webp 1190w" sizes="(min-width:900px) 42vw,76vw" width="1190" height="1500" alt="Britney with her long red hair, sunglasses and green sweater, trees behind her" loading="lazy"></figure>
+    <div class="frase lado" data-de=".045" data-a=".2"><h2>I’m proud <span>of you.</span></h2></div>
+    <figure class="foto grande izq" data-de="0.225" data-a="0.37"><img data-ver="24" src="assets/fotos/f24-m.webp" srcset="assets/fotos/f24-m.webp 461w,assets/fotos/f24.webp 844w" sizes="(min-width:900px) 42vw,76vw" width="844" height="1500" alt="Britney in pink ears, looking back and holding a hand" loading="lazy"></figure>
+    <div class="frase lado der" data-de=".24" data-a=".37"><p class="habla">Of everything you’ve accomplished.</p></div>
+    <figure class="foto grande" data-de="0.395" data-a="0.54"><img data-ver="25" src="assets/fotos/f25-m.webp" srcset="assets/fotos/f25-m.webp 461w,assets/fotos/f25.webp 844w" sizes="(min-width:900px) 42vw,76vw" width="844" height="1500" alt="Britney smiling by the water with a drink" loading="lazy"></figure>
+    <div class="frase lado" data-de=".41" data-a=".54"><p class="habla">Of everything you’ve overcome.</p></div>
+    <figure class="foto grande izq" data-de="0.565" data-a="0.73"><img data-ver="22" src="assets/fotos/f22-m.webp" srcset="assets/fotos/f22-m.webp 461w,assets/fotos/f22.webp 750w" sizes="(min-width:900px) 42vw,76vw" width="750" height="1334" alt="Britney laughing over dinner" loading="lazy"></figure>
+    <div class="frase lado der" data-de=".58" data-a=".73"><p class="habla">You made this life yourself, and watching who you’ve become makes me so happy.</p></div>
+    <figure class="foto grande" data-de="0.76" data-a="0.92"><video data-ver="v10" src="assets/videos/v10.mp4" poster="assets/videos/v10.webp" width="576" height="1024" muted loop playsinline preload="none" aria-label="A home video looking up at the trees"></video></figure>
+    <div class="frase lado" data-de=".775" data-a=".92"><h2><span>We never</span> <span>stopped</span> <span>looking up.</span></h2></div>
+  </div>
+</section>
+
+<section class="altura" id="snow" style="--h:1050" data-nombre="Christmas" aria-label="Christmas">
+  <div class="escena">
+    <figure class="foto grande izq" data-de="0.04" data-a="0.17"><img data-ver="1" src="assets/fotos/f1-m.webp" srcset="assets/fotos/f1-m.webp 502w,assets/fotos/f1.webp 919w" sizes="(min-width:900px) 42vw,76vw" width="919" height="1500" alt="The two of them standing in the snow" loading="lazy"></figure>
+    <div class="frase lado der" data-de=".05" data-a=".17"><h2><span>Merry</span> <span>Christmas,</span> <span>Britney.</span></h2></div>
+    <figure class="foto grande" data-de="0.2" data-a="0.32"><img data-ver="21" src="assets/fotos/f21-m.webp" srcset="assets/fotos/f21-m.webp 820w,assets/fotos/f21.webp 1334w" sizes="(min-width:900px) 42vw,76vw" width="1334" height="751" alt="The two of them with puppy filters, one in a Happy Holidays shirt" loading="lazy"></figure>
+    <div class="frase lado" data-de=".21" data-a=".32"><p class="habla">I hope today feels like home. You’ve always felt like mine.</p></div>
+    <div class="frase" data-de=".45" data-a=".57"><p class="habla">For the girl who dances through everything.</p></div>
+    <div class="frase f-baile" data-de=".69" data-a=".9"><h2>May this year dance <span>to your song.</span></h2></div>
+  </div>
+</section>
+
+<section class="altura" id="stars" style="--h:800" data-nombre="Wishes" aria-label="Wishes">
+  <div class="escena">
+    <div class="cielo frase" data-de=".06" data-a=".95">
+      <div class="dicho"><h2 class="chico">Six things I asked for you <span>this year.</span></h2></div>
+      <div class="constela" id="constela"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div class="deseos" id="deseos"></div>
+    </div>
+  </div>
+</section>
+
+<section class="altura" id="end" style="--h:900" aria-label="Look how far we've grown">
+  <div class="escena">
+    <div class="frase" data-de=".02" data-a=".13"><h2>Now look <span>down.</span></h2></div>
+    <div class="final frase" data-de=".84" data-a="2">
+      <h2>Look how far <span>we’ve grown.</span></h2>
+      <div class="par"><img data-ver="7" src="assets/fotos/f7-m.webp" width="625" height="820" alt="The two of them in costume as children" loading="lazy"><img data-ver="12" src="assets/fotos/f12-m.webp" width="653" height="820" alt="The two of them in costume, all grown up" loading="lazy"></div>
+      <div class="adios"><p class="habla">I love you so much, Britney.</p><p class="habla">And we’re <b>still growing.</b></p><p class="firma">Veva</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="altura corrido" id="archive" data-nombre="Our archive" aria-label="Our archive">
+  <div class="corazon" id="corazon"></div>
+  <header class="sube cabeza"><h2>Everything <span>we kept.</span></h2><p class="habla">Thirty-one photos, eleven videos, one friendship. All of it is yours.</p>
+  <div class="cuales" role="group" aria-label="Show"><button class="enlace" data-cual="todo" aria-pressed="true">Everything</button><button class="enlace" data-cual="foto" aria-pressed="false">Photos</button><button class="enlace" data-cual="video" aria-pressed="false">Videos</button></div></header>
+  <div class="muro" id="muro"></div>
+  <footer class="sube"><h2 class="chico">Thank you for <span>all of it.</span></h2><div class="botones"><button class="enlace" id="otra">Back to the beginning</button></div></footer>
+</section>
+</main>
+
+<div id="pegados" aria-hidden="true"></div>
+
+<button class="cancion" type="button" aria-pressed="false"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4.5c9.6-.4 17.6 7.5 17.4 17.3S31.600 39.700 21.800 39.500 4.300 31.400 4.600 21.600 12.600 4.900 22 4.500Z"/><path d="M22.300 10c6.700 0 12 5.300 11.800 12S28.600 34 22 33.800 10.200 28.500 10.300 21.900 15.700 10 22.300 10Z"/><path d="M22 15.700c3.700 0 6.500 2.800 6.300 6.400s-3 6.200-6.500 6.100-6-2.900-5.900-6.400 2.700-6.100 6.100-6.100Z"/></svg><span>Play our song</span></button>
+<button class="madera archivo" type="button" id="irArchivo">Our archive</button>
+<button class="muestra" type="button" aria-label="Open the chapters"><i></i></button>
+
+<dialog id="mapa" aria-label="Chapters"><div class="hoja"><ol id="alturas"></ol><button class="enlace cierra">Back to the forest</button></div></dialog>
+
+<dialog id="visor" aria-label="Memory"><div class="carril" tabindex="0"></div>
+  <footer><button class="enlace" data-paso="-1">Before</button><span class="cuenta"></span><button class="enlace" data-paso="1">Next</button><a class="enlace guarda" download>Save</a><button class="madera cierra">Back</button></footer></dialog>
+
+<audio id="home" src="assets/media/home.m4a" preload="none" loop></audio>
+<script src="js/pulso.js" defer></script><script src="js/mundos.js" defer></script><script src="js/pagina.js" defer></script>
+</body>
+</html>
